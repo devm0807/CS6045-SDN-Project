@@ -5,12 +5,6 @@ testbed, with a simplified DCTCP as the apples-to-apples baseline.
 Both algorithms run over the same UDP+ACK harness so any observed
 difference is attributable to the control loop, not the transport.
 
-See [PLAN.md](PLAN.md) for the design plan, [docs/results.md](docs/results.md)
-for the headline numbers, [docs/discussion.md](docs/discussion.md) for the
-interpretive takeaway ("is INT favorable, and why we can't fully reproduce
-the paper"), and [docs/walkthrough.md](docs/walkthrough.md) for the
-end-to-end re-implementation guide.
-
 ## Quickstart
 
 Apple Silicon Mac (uses Docker Desktop + Rosetta) or Linux:
@@ -33,14 +27,11 @@ make e4                # 3-flow dynamics (joins at 0/20/40 s)
 make compare           # comparison plots + results/summary.json
 ```
 
-Plots and CSVs land in `results/`.
 
 ## What's in this repo
 
 ```
 .
-├── PLAN.md                # the design plan
-├── docs/                  # methodology, INT header spec, results
 ├── docker/                # Dockerfile + compose (Ubuntu 22.04 + p4lang + Mininet)
 ├── p4src/
 │   ├── common/
@@ -110,12 +101,6 @@ unmodified.
 | E2 Jain (two flows) | 0.9999 | 0.9994 |
 | E3 incast FCT p99 | **725 ms** | 1319 ms |
 
-Full discussion in [docs/results.md](docs/results.md). HPCC wins
-single-flow latency (the canonical "near-zero queueing" claim);
-DCTCP wins incast in our software setup — explained by HPCC's
-conservative window at small BDP under-utilizing when many flows
-compete. See [docs/methodology.md](docs/methodology.md) for the
-tuning rationale and known software artifacts.
 
 ## Reproducibility
 
