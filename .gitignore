@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+build/
+results/
+.pytest_cache/
+*.log
+
+# Extensions build + run artifacts
+extensions/csender/hpcc_sender
